@@ -60,7 +60,15 @@ public partial class Customer : AggregateRoot
         StreetAddress address)
     {
         ArgumentNullException.ThrowIfNull(name);
-        ArgumentNullException.ThrowIfNull(phoneNumber);
         ArgumentNullException.ThrowIfNull(address);
+
+        if (string.IsNullOrWhiteSpace(name.FirstName))
+            throw new ArgumentException("First name is required.", nameof(name));
+
+        if (string.IsNullOrWhiteSpace(phoneNumber.Value))
+            throw new ArgumentException("Phone number is required.", nameof(phoneNumber));
+
+        if (string.IsNullOrWhiteSpace(address.Street))
+            throw new ArgumentException("Street is required.", nameof(address));
     }
 }
