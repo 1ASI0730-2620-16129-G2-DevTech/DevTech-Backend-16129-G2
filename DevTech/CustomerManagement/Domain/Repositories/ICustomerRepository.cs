@@ -26,18 +26,4 @@ public interface ICustomerRepository : IBaseRepository<Customer, CustomerId>
     ///     A task that resolves to the matching <see cref="Customer" />,
     /// </returns>
     Task<Customer?> FindByDocumentAsync(DocumentNumber document, CancellationToken cancellationToken);
-    
-    /// <summary>
-    ///     Finds a customer by its user id.
-    /// </summary>
-    /// <param name="userId">
-    ///     The user id of the customer to find.
-    /// </param>
-    /// <param name="cancellationToken">
-    ///     A token to cancel the asynchronous operation.
-    /// </param>
-    /// <returns>
-    ///     A task that resolves to the matching <see cref="Customer" />,
-    /// </returns>
-    Task<Customer?> FindByUserIdAsync(Guid userId, CancellationToken cancellationToken);
 }
