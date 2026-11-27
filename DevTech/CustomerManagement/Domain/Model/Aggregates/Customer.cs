@@ -26,8 +26,6 @@ public partial class Customer : AggregateRoot
         if (string.IsNullOrWhiteSpace(command.Document.Value))
             throw new ArgumentException(
                 "Document is required.", nameof(command.Document));
-
-        Document = command.Document;
         
         Id = command.CustomerId;
         Name = command.Name;
