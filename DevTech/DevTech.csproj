@@ -24,7 +24,6 @@
       <Folder Include="CustomerManagement\Application\CommandServices\" />
       <Folder Include="CustomerManagement\Application\Internal\" />
       <Folder Include="CustomerManagement\Application\QueryServices\" />
-      <Folder Include="CustomerManagement\Interfaces\Rest\Transform\" />
       <Folder Include="LaundryOperations\Application\Internal\" />
       <Folder Include="LaundryOperations\Domain\Model\Commands\" />
     </ItemGroup>
