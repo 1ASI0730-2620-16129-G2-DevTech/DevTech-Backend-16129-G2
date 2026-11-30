@@ -7,6 +7,12 @@ namespace DevTech.CustomerManagement.Domain.Model.Aggregates;
 
 public partial class Customer : AggregateRoot
 {
+    private Customer()
+    {
+        Name = null!;
+        Address = null!;
+    }
+    
     public Customer(CreateCustomerCommand command)
     {
         ArgumentNullException.ThrowIfNull(command);

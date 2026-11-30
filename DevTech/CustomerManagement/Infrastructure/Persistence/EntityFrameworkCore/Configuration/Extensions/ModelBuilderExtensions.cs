@@ -19,9 +19,11 @@ public static class ModelBuilderExtensions
                 x => x.Value,
                 x => new CustomerId(x)))
             .ValueGeneratedNever();
-
+        
         customer.OwnsOne(x => x.Name, name =>
-        {
+        {   
+            name.WithOwner().HasForeignKey("CustomerId");
+            name.Property<CustomerId>("CustomerId").HasColumnName("id");
             name.Property(x => x.FirstName).HasColumnName("first_name").IsRequired();
             name.Property(x => x.LastName).HasColumnName("last_name").IsRequired();
             name.Ignore(x => x.FullName);
@@ -47,6 +49,8 @@ public static class ModelBuilderExtensions
 
         customer.OwnsOne(x => x.Address, address =>
         {
+            address.WithOwner().HasForeignKey("CustomerId");
+            address.Property<CustomerId>("CustomerId").HasColumnName("id");
             address.Property(x => x.Street).HasColumnName("street").IsRequired();
             address.Property(x => x.Number).HasColumnName("street_number").IsRequired();
             address.Property(x => x.City).HasColumnName("city").IsRequired();
