@@ -1,4 +1,5 @@
-﻿using DevTech.LaundryOperations.Domain.Model.Aggregates;
+﻿using DevTech.CustomerManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+using DevTech.LaundryOperations.Domain.Model.Aggregates;
 using DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +15,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.ApplyCustomerManagementConfiguration();
         builder.ApplyLaundryOperationsConfiguration();
         builder.UseSnakeCaseNamingConvention();
     }
