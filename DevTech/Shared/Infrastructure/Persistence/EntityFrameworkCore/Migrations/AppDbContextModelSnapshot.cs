@@ -20,6 +20,38 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                 .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
+            modelBuilder.Entity("DevTech.CustomerManagement.Domain.Model.Aggregates.Customer", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("id");
+
+                    b.Property<string>("PhoneNumber")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("phone_number");
+
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Document", "DevTech.CustomerManagement.Domain.Model.Aggregates.Customer.Document#DocumentNumber", b1 =>
+                        {
+                            b1.IsRequired();
+
+                            b1.Property<string>("Type")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("document_type");
+
+                            b1.Property<string>("Value")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("document_number");
+                        });
+
+                    b.HasKey("Id")
+                        .HasName("p_k_customers");
+
+                    b.ToTable("customers", (string)null);
+                });
+
             modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryOrder", b =>
                 {
                     b.Property<Guid>("Id")
@@ -174,6 +206,80 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("washing_cycles", (string)null);
                 });
 
+            modelBuilder.Entity("DevTech.CustomerManagement.Domain.Model.Aggregates.Customer", b =>
+                {
+                    b.OwnsOne("DevTech.CustomerManagement.Domain.Model.ValueObjects.PersonName", "Name", b1 =>
+                        {
+                            b1.Property<Guid>("CustomerId")
+                                .HasColumnType("char(36)")
+                                .HasColumnName("id");
+
+                            b1.Property<string>("FirstName")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("first_name");
+
+                            b1.Property<string>("LastName")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("last_name");
+
+                            b1.HasKey("CustomerId")
+                                .HasName("p_k_customers");
+
+                            b1.ToTable("customers");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CustomerId")
+                                .HasConstraintName("f_k_customers_customers_id");
+                        });
+
+                    b.OwnsOne("DevTech.CustomerManagement.Domain.Model.ValueObjects.StreetAddress", "Address", b1 =>
+                        {
+                            b1.Property<Guid>("CustomerId")
+                                .HasColumnType("char(36)")
+                                .HasColumnName("id");
+
+                            b1.Property<string>("City")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("city");
+
+                            b1.Property<string>("Country")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("country");
+
+                            b1.Property<string>("Number")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("street_number");
+
+                            b1.Property<string>("PostalCode")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("postal_code");
+
+                            b1.Property<string>("Street")
+                                .IsRequired()
+                                .HasColumnType("longtext")
+                                .HasColumnName("street");
+
+                            b1.HasKey("CustomerId")
+                                .HasName("p_k_customers");
+
+                            b1.ToTable("customers");
+
+                            b1.WithOwner()
+                                .HasForeignKey("CustomerId")
+                                .HasConstraintName("f_k_customers_customers_id");
+                        });
+
+                    b.Navigation("Address")
+                        .IsRequired();
+
+                    b.Navigation("Name")
+                        .IsRequired();
             modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Aggregates.Order", b =>
                 {
                     b.Property<Guid>("Id")
