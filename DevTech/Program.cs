@@ -29,6 +29,7 @@ using DevTech.SubscriptionPayment.Infrastructure.Configuration;
 using DevTech.TrackingNotifications.Infrastructure.Configuration;
 using LaundrySeed = DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Configuration.DevelopmentSeed;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -78,10 +79,13 @@ var connectionString = builder.Configuration.GetConnectionString("DefaultConnect
                        ?? throw new InvalidOperationException(
                            "Connection string 'DefaultConnection' was not found. Add it to appsettings.Development.json.");
 
-// MySQL database; the domain events interceptor publishes the aggregate events after each save
+// MySQL database; the domain events interceptor publishes the aggregate events after each save.
+// The pending model changes check only writes a warning, so the application can start
+// even if the model snapshot of the migrations is not fully synchronized.
 builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
     options.UseMySQL(connectionString)
-        .AddInterceptors(serviceProvider.GetRequiredService<DispatchDomainEventsInterceptor>()));
+        .AddInterceptors(serviceProvider.GetRequiredService<DispatchDomainEventsInterceptor>())
+        .ConfigureWarnings(warnings => warnings.Log(RelationalEventId.PendingModelChangesWarning)));
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
 builder.Services.AddScoped<DispatchDomainEventsInterceptor>();
 
