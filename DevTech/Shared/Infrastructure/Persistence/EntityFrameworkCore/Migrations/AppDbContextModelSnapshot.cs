@@ -20,161 +20,268 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                 .HasAnnotation("ProductVersion", "10.0.14")
                 .HasAnnotation("Relational:MaxIdentifierLength", 64);
 
+            modelBuilder.Entity("DevTech.CustomerManagement.Domain.Model.Aggregates.Customer", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("id");
+
+                b.Property<string>("PhoneNumber")
+                    .IsRequired()
+                    .HasColumnType("longtext")
+                    .HasColumnName("phone_number");
+
+                b.ComplexProperty(typeof(Dictionary<string, object>), "Document",
+                    "DevTech.CustomerManagement.Domain.Model.Aggregates.Customer.Document#DocumentNumber", b1 =>
+                    {
+                        b1.IsRequired();
+
+                        b1.Property<string>("Type")
+                            .IsRequired()
+                            .HasColumnType("longtext")
+                            .HasColumnName("document_type");
+
+                        b1.Property<string>("Value")
+                            .IsRequired()
+                            .HasColumnType("longtext")
+                            .HasColumnName("document_number");
+                    });
+
+                b.HasKey("Id")
+                    .HasName("p_k_customers");
+
+                b.ToTable("customers", (string)null);
+            });
+
             modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryOrder", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("id");
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("id");
 
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("created_at");
+                b.Property<DateTime?>("CreatedAt")
+                    .HasColumnType("datetime(6)")
+                    .HasColumnName("created_at");
 
-                    b.Property<string>("CurrentStage")
-                        .IsRequired()
-                        .HasMaxLength(30)
-                        .HasColumnType("varchar(30)")
-                        .HasColumnName("current_stage");
+                b.Property<string>("CurrentStage")
+                    .IsRequired()
+                    .HasMaxLength(30)
+                    .HasColumnType("varchar(30)")
+                    .HasColumnName("current_stage");
 
-                    b.Property<DateTime?>("ExpectedCompletion")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("expected_completion");
+                b.Property<DateTime?>("ExpectedCompletion")
+                    .HasColumnType("datetime(6)")
+                    .HasColumnName("expected_completion");
 
-                    b.Property<Guid>("LaundryId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("laundry_id");
+                b.Property<Guid>("LaundryId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("laundry_id");
 
-                    b.Property<Guid>("OrderId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("order_id");
+                b.Property<Guid>("OrderId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("order_id");
 
-                    b.Property<string>("Priority")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("varchar(10)")
-                        .HasColumnName("priority");
+                b.Property<string>("Priority")
+                    .IsRequired()
+                    .HasMaxLength(10)
+                    .HasColumnType("varchar(10)")
+                    .HasColumnName("priority");
 
-                    b.Property<Guid?>("ResourceId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("resource_id");
+                b.Property<Guid?>("ResourceId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("resource_id");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("updated_at");
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("datetime(6)")
+                    .HasColumnName("updated_at");
 
-                    b.Property<Guid>("Version")
-                        .IsConcurrencyToken()
-                        .HasColumnType("char(36)")
-                        .HasColumnName("version");
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("char(36)")
+                    .HasColumnName("version");
 
-                    b.Property<Guid?>("WashingCycleId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("washing_cycle_id");
+                b.Property<Guid?>("WashingCycleId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("washing_cycle_id");
 
-                    b.HasKey("Id")
-                        .HasName("p_k_laundry_orders");
+                b.HasKey("Id")
+                    .HasName("p_k_laundry_orders");
 
-                    b.HasIndex("LaundryId")
-                        .HasDatabaseName("i_x_laundry_orders_laundry_id");
+                b.HasIndex("LaundryId")
+                    .HasDatabaseName("i_x_laundry_orders_laundry_id");
 
-                    b.HasIndex("OrderId")
-                        .IsUnique()
-                        .HasDatabaseName("i_x_laundry_orders_order_id");
+                b.HasIndex("OrderId")
+                    .IsUnique()
+                    .HasDatabaseName("i_x_laundry_orders_order_id");
 
-                    b.HasIndex("ResourceId")
-                        .HasDatabaseName("i_x_laundry_orders_resource_id");
+                b.HasIndex("ResourceId")
+                    .HasDatabaseName("i_x_laundry_orders_resource_id");
 
-                    b.HasIndex("WashingCycleId")
-                        .HasDatabaseName("i_x_laundry_orders_washing_cycle_id");
+                b.HasIndex("WashingCycleId")
+                    .HasDatabaseName("i_x_laundry_orders_washing_cycle_id");
 
-                    b.ToTable("laundry_orders", (string)null);
-                });
+                b.ToTable("laundry_orders", (string)null);
+            });
 
             modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryResource", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("id");
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("id");
 
-                    b.Property<Guid?>("AssignedOrderId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("assigned_order_id");
+                b.Property<Guid?>("AssignedOrderId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("assigned_order_id");
 
-                    b.Property<int>("Capacity")
-                        .HasColumnType("int")
-                        .HasColumnName("capacity");
+                b.Property<int>("Capacity")
+                    .HasColumnType("int")
+                    .HasColumnName("capacity");
 
-                    b.Property<DateTime?>("CreatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("created_at");
+                b.Property<DateTime?>("CreatedAt")
+                    .HasColumnType("datetime(6)")
+                    .HasColumnName("created_at");
 
-                    b.Property<Guid>("LaundryId")
-                        .HasColumnType("char(36)")
-                        .HasColumnName("laundry_id");
+                b.Property<Guid>("LaundryId")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("laundry_id");
 
-                    b.Property<string>("Name")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("name");
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("name");
 
-                    b.Property<string>("Status")
-                        .IsRequired()
-                        .HasMaxLength(20)
-                        .HasColumnType("varchar(20)")
-                        .HasColumnName("status");
+                b.Property<string>("Status")
+                    .IsRequired()
+                    .HasMaxLength(20)
+                    .HasColumnType("varchar(20)")
+                    .HasColumnName("status");
 
-                    b.Property<DateTime?>("UpdatedAt")
-                        .HasColumnType("datetime(6)")
-                        .HasColumnName("updated_at");
+                b.Property<DateTime?>("UpdatedAt")
+                    .HasColumnType("datetime(6)")
+                    .HasColumnName("updated_at");
 
-                    b.Property<Guid>("Version")
-                        .IsConcurrencyToken()
-                        .HasColumnType("char(36)")
-                        .HasColumnName("version");
+                b.Property<Guid>("Version")
+                    .IsConcurrencyToken()
+                    .HasColumnType("char(36)")
+                    .HasColumnName("version");
 
-                    b.HasKey("Id")
-                        .HasName("p_k_laundry_resources");
+                b.HasKey("Id")
+                    .HasName("p_k_laundry_resources");
 
-                    b.HasIndex("AssignedOrderId")
-                        .IsUnique()
-                        .HasDatabaseName("i_x_laundry_resources_assigned_order_id");
+                b.HasIndex("AssignedOrderId")
+                    .IsUnique()
+                    .HasDatabaseName("i_x_laundry_resources_assigned_order_id");
 
-                    b.HasIndex("LaundryId")
-                        .HasDatabaseName("i_x_laundry_resources_laundry_id");
+                b.HasIndex("LaundryId")
+                    .HasDatabaseName("i_x_laundry_resources_laundry_id");
 
-                    b.ToTable("laundry_resources", (string)null);
-                });
+                b.ToTable("laundry_resources", (string)null);
+            });
 
             modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Entities.WashingCycle", b =>
+            {
+                b.Property<Guid>("Id")
+                    .HasColumnType("char(36)")
+                    .HasColumnName("id");
+
+                b.Property<string>("CompatibleType")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("compatible_type");
+
+                b.Property<int>("DurationMinutes")
+                    .HasColumnType("int")
+                    .HasColumnName("duration_minutes");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("varchar(100)")
+                    .HasColumnName("name");
+
+                b.HasKey("Id")
+                    .HasName("p_k_washing_cycles");
+
+                b.ToTable("washing_cycles", (string)null);
+            });
+
+            modelBuilder.Entity("DevTech.CustomerManagement.Domain.Model.Aggregates.Customer", b =>
+            {
+                b.OwnsOne("DevTech.CustomerManagement.Domain.Model.ValueObjects.PersonName", "Name", b1 =>
                 {
-                    b.Property<Guid>("Id")
+                    b1.Property<Guid>("CustomerId")
                         .HasColumnType("char(36)")
                         .HasColumnName("id");
 
-                    b.Property<string>("CompatibleType")
+                    b1.Property<string>("FirstName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("compatible_type");
+                        .HasColumnType("longtext")
+                        .HasColumnName("first_name");
 
-                    b.Property<int>("DurationMinutes")
-                        .HasColumnType("int")
-                        .HasColumnName("duration_minutes");
-
-                    b.Property<string>("Name")
+                    b1.Property<string>("LastName")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("varchar(100)")
-                        .HasColumnName("name");
+                        .HasColumnType("longtext")
+                        .HasColumnName("last_name");
 
-                    b.HasKey("Id")
-                        .HasName("p_k_washing_cycles");
+                    b1.HasKey("CustomerId")
+                        .HasName("p_k_customers");
 
-                    b.ToTable("washing_cycles", (string)null);
+                    b1.ToTable("customers");
+
+                    b1.WithOwner()
+                        .HasForeignKey("CustomerId")
+                        .HasConstraintName("f_k_customers_customers_id");
                 });
 
-            modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Aggregates.Order", b =>
+                b.OwnsOne("DevTech.CustomerManagement.Domain.Model.ValueObjects.StreetAddress", "Address", b1 =>
+                {
+                    b1.Property<Guid>("CustomerId")
+                        .HasColumnType("char(36)")
+                        .HasColumnName("id");
+
+                    b1.Property<string>("City")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("city");
+
+                    b1.Property<string>("Country")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("country");
+
+                    b1.Property<string>("Number")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("street_number");
+
+                    b1.Property<string>("PostalCode")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("postal_code");
+
+                    b1.Property<string>("Street")
+                        .IsRequired()
+                        .HasColumnType("longtext")
+                        .HasColumnName("street");
+
+                    b1.HasKey("CustomerId")
+                        .HasName("p_k_customers");
+
+                    b1.ToTable("customers");
+
+                    b1.WithOwner()
+                        .HasForeignKey("CustomerId")
+                        .HasConstraintName("f_k_customers_customers_id");
+                });
+
+                b.Navigation("Address")
+                    .IsRequired();
+
+                b.Navigation("Name")
+                    .IsRequired();
+                modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Aggregates.Order", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("char(36)")
@@ -238,7 +345,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("orders");
                 });
 
-            modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Entities.GarmentItem", b =>
+                modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Entities.GarmentItem", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("char(36)")
@@ -272,7 +379,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("garment_items");
                 });
 
-            modelBuilder.Entity("DevTech.PickupsDeliveries.Domain.Model.Aggregates.PickupDelivery", b =>
+                modelBuilder.Entity("DevTech.PickupsDeliveries.Domain.Model.Aggregates.PickupDelivery", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -303,7 +410,9 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                         .HasColumnType("datetime")
                         .HasColumnName("updated_at");
 
-                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address", "DevTech.PickupsDeliveries.Domain.Model.Aggregates.PickupDelivery.Address#DeliveryAddress", b1 =>
+                    b.ComplexProperty(typeof(Dictionary<string, object>), "Address",
+                        "DevTech.PickupsDeliveries.Domain.Model.Aggregates.PickupDelivery.Address#DeliveryAddress",
+                        b1 =>
                         {
                             b1.IsRequired();
 
@@ -330,7 +439,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("pickup_deliveries");
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Payment", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Payment", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -383,7 +492,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("payments");
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Subscription", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Subscription", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -436,7 +545,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("subscriptions");
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.SubscriptionPlan", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.SubscriptionPlan", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -463,7 +572,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("subscription_plans");
                 });
 
-            modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Aggregates.OrderTracking", b =>
+                modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Aggregates.OrderTracking", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -494,7 +603,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("order_trackings");
                 });
 
-            modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Entities.TrackingStageRecord", b =>
+                modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Entities.TrackingStageRecord", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -524,7 +633,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                     b.ToTable("tracking_stage_records");
                 });
 
-            modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryOrder", b =>
+                modelBuilder.Entity("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryOrder", b =>
                 {
                     b.HasOne("DevTech.LaundryOperations.Domain.Model.Aggregates.LaundryResource", null)
                         .WithMany()
@@ -539,7 +648,7 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                         .HasConstraintName("f_k_laundry_orders_washing_cycles_washing_cycle_id");
                 });
 
-            modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Entities.GarmentItem", b =>
+                modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Entities.GarmentItem", b =>
                 {
                     b.HasOne("DevTech.OrderManagement.Domain.Model.Aggregates.Order", null)
                         .WithMany("Items")
@@ -549,40 +658,40 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                         .HasConstraintName("f_k_garment_items_orders_order_id");
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Payment", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Payment", b =>
                 {
                     b.OwnsOne("DevTech.Shared.Domain.Model.ValueObjects.Money", "Amount", b1 =>
-                        {
-                            b1.Property<int>("Id")
-                                .HasColumnType("int")
-                                .HasColumnName("id");
+                    {
+                        b1.Property<int>("Id")
+                            .HasColumnType("int")
+                            .HasColumnName("id");
 
-                            b1.Property<decimal>("Amount")
-                                .HasPrecision(10, 2)
-                                .HasColumnType("decimal(10,2)")
-                                .HasColumnName("amount");
+                        b1.Property<decimal>("Amount")
+                            .HasPrecision(10, 2)
+                            .HasColumnType("decimal(10,2)")
+                            .HasColumnName("amount");
 
-                            b1.Property<string>("Currency")
-                                .IsRequired()
-                                .HasMaxLength(3)
-                                .HasColumnType("varchar(3)")
-                                .HasColumnName("currency");
+                        b1.Property<string>("Currency")
+                            .IsRequired()
+                            .HasMaxLength(3)
+                            .HasColumnType("varchar(3)")
+                            .HasColumnName("currency");
 
-                            b1.HasKey("Id")
-                                .HasName("p_k_payments");
+                        b1.HasKey("Id")
+                            .HasName("p_k_payments");
 
-                            b1.ToTable("payments");
+                        b1.ToTable("payments");
 
-                            b1.WithOwner()
-                                .HasForeignKey("Id")
-                                .HasConstraintName("f_k_payments_payments_id");
-                        });
+                        b1.WithOwner()
+                            .HasForeignKey("Id")
+                            .HasConstraintName("f_k_payments_payments_id");
+                    });
 
                     b.Navigation("Amount")
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Subscription", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.Subscription", b =>
                 {
                     b.HasOne("DevTech.SubscriptionPayment.Domain.Model.Aggregates.SubscriptionPlan", null)
                         .WithMany()
@@ -592,40 +701,40 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                         .HasConstraintName("f_k_subscriptions__subscription_plan_plan_id");
                 });
 
-            modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.SubscriptionPlan", b =>
+                modelBuilder.Entity("DevTech.SubscriptionPayment.Domain.Model.Aggregates.SubscriptionPlan", b =>
                 {
                     b.OwnsOne("DevTech.Shared.Domain.Model.ValueObjects.Money", "Price", b1 =>
-                        {
-                            b1.Property<int>("Id")
-                                .HasColumnType("int")
-                                .HasColumnName("id");
+                    {
+                        b1.Property<int>("Id")
+                            .HasColumnType("int")
+                            .HasColumnName("id");
 
-                            b1.Property<decimal>("Amount")
-                                .HasPrecision(10, 2)
-                                .HasColumnType("decimal(10,2)")
-                                .HasColumnName("price");
+                        b1.Property<decimal>("Amount")
+                            .HasPrecision(10, 2)
+                            .HasColumnType("decimal(10,2)")
+                            .HasColumnName("price");
 
-                            b1.Property<string>("Currency")
-                                .IsRequired()
-                                .HasMaxLength(3)
-                                .HasColumnType("varchar(3)")
-                                .HasColumnName("currency");
+                        b1.Property<string>("Currency")
+                            .IsRequired()
+                            .HasMaxLength(3)
+                            .HasColumnType("varchar(3)")
+                            .HasColumnName("currency");
 
-                            b1.HasKey("Id")
-                                .HasName("p_k_subscription_plans");
+                        b1.HasKey("Id")
+                            .HasName("p_k_subscription_plans");
 
-                            b1.ToTable("subscription_plans");
+                        b1.ToTable("subscription_plans");
 
-                            b1.WithOwner()
-                                .HasForeignKey("Id")
-                                .HasConstraintName("f_k_subscription_plans_subscription_plans_id");
-                        });
+                        b1.WithOwner()
+                            .HasForeignKey("Id")
+                            .HasConstraintName("f_k_subscription_plans_subscription_plans_id");
+                    });
 
                     b.Navigation("Price")
                         .IsRequired();
                 });
 
-            modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Entities.TrackingStageRecord", b =>
+                modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Entities.TrackingStageRecord", b =>
                 {
                     b.HasOne("DevTech.TrackingNotifications.Domain.Model.Aggregates.OrderTracking", null)
                         .WithMany("History")
@@ -635,16 +744,13 @@ namespace DevTech.Shared.Infrastructure.Persistence.EntityFrameworkCore.Migratio
                         .HasConstraintName("f_k_tracking_stage_records_order_trackings_order_tracking_id");
                 });
 
-            modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Aggregates.Order", b =>
-                {
-                    b.Navigation("Items");
-                });
+                modelBuilder.Entity("DevTech.OrderManagement.Domain.Model.Aggregates.Order",
+                    b => { b.Navigation("Items"); });
 
-            modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Aggregates.OrderTracking", b =>
-                {
-                    b.Navigation("History");
-                });
+                modelBuilder.Entity("DevTech.TrackingNotifications.Domain.Model.Aggregates.OrderTracking",
+                    b => { b.Navigation("History"); });
 #pragma warning restore 612, 618
+            });
         }
     }
 }

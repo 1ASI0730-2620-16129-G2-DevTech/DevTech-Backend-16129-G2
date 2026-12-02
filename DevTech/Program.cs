@@ -1,11 +1,17 @@
 using Cortex.Mediator.DependencyInjection;
+using CustomerSeed = DevTech.CustomerManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.DevelopmentSeed;
+using DevTech.CustomerManagement.Application.CommandServices;
+using DevTech.CustomerManagement.Application.Internal.CommandServices;
+using DevTech.CustomerManagement.Application.Internal.QueryServices;
+using DevTech.CustomerManagement.Application.QueryServices;
+using DevTech.CustomerManagement.Domain.Repositories;
+using DevTech.CustomerManagement.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using DevTech.LaundryOperations.Application.Acl;
 using DevTech.LaundryOperations.Application.CommandServices;
 using DevTech.LaundryOperations.Application.Internal.CommandServices;
 using DevTech.LaundryOperations.Application.Internal.QueryServices;
 using DevTech.LaundryOperations.Application.QueryServices;
 using DevTech.LaundryOperations.Domain.Repositories;
-using DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Configuration;
 using DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Repositories;
 using DevTech.LaundryOperations.Interfaces.Acl;
 using DevTech.OrderManagement.Infrastructure.Configuration;
@@ -21,6 +27,7 @@ using DevTech.Shared.Infrastructure.Pipeline.Middleware.Components;
 using DevTech.Shared.Interfaces.Rest.ProblemDetails;
 using DevTech.SubscriptionPayment.Infrastructure.Configuration;
 using DevTech.TrackingNotifications.Infrastructure.Configuration;
+using LaundrySeed = DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Configuration.DevelopmentSeed;
 using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 
@@ -90,14 +97,13 @@ builder.Services.AddScoped<ILaundryOrderRepository, LaundryOrderRepository>();
 builder.Services.AddScoped<ILaundryResourceRepository, LaundryResourceRepository>();
 builder.Services.AddScoped<IWashingCycleRepository, WashingCycleRepository>();
 
-// Command Services
-builder.Services.AddScoped<
-    ILaundryOrderCommandService,
-    LaundryOrderCommandService>();
+builder.Services.AddScoped<ILaundryOrderCommandService, LaundryOrderCommandService>();
+builder.Services.AddScoped<ILaundryResourceCommandService, LaundryResourceCommandService>();
 
-builder.Services.AddScoped<
-    ILaundryResourceCommandService,
-    LaundryResourceCommandService>();
+// Customer Management
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
+builder.Services.AddScoped<ICustomerCommandService, CustomerCommandService>();
+builder.Services.AddScoped<ICustomerQueryService, CustomerQueryService>();
 
 // Query Services
 builder.Services.AddScoped<ILaundryOrderQueryService, LaundryOrderQueryService>();
@@ -137,22 +143,20 @@ builder.Services.AddTrackingNotifications();
 
 var app = builder.Build();
 
-// ---------------------------------------------------------------------------------------------
-// Database
-// ---------------------------------------------------------------------------------------------
-
-// Apply pending EF Core migrations at startup.
-// In Development, run with --init-db to also load the Laundry Operations seed data.
+// Apply migrations and load development data
 using (var scope = app.Services.CreateScope())
 {
     var context = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+
     await context.Database.MigrateAsync();
 
     if (app.Environment.IsDevelopment() && args.Contains("--init-db"))
-        await DevelopmentSeed.InitializeAsync(context);
+    {
+        await LaundrySeed.InitializeAsync(context);
+        await CustomerSeed.InitializeAsync(context);
+    }
 }
 
-// ---------------------------------------------------------------------------------------------
 // HTTP request pipeline
 // ---------------------------------------------------------------------------------------------
 

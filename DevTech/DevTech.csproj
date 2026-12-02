@@ -22,6 +22,9 @@
     </ItemGroup>
 
     <ItemGroup>
+      <Folder Include="CustomerManagement\Application\CommandServices\" />
+      <Folder Include="CustomerManagement\Application\Internal\" />
+      <Folder Include="CustomerManagement\Application\QueryServices\" />
       <Folder Include="LaundryOperations\Application\Internal\" />
       <Folder Include="LaundryOperations\Domain\Model\Commands\" />
       <Folder Include="OrderManagement\Application\" />

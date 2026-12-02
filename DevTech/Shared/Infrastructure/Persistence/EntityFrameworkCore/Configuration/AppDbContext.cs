@@ -1,4 +1,5 @@
-﻿using DevTech.LaundryOperations.Domain.Model.Aggregates;
+﻿using DevTech.CustomerManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
+using DevTech.LaundryOperations.Domain.Model.Aggregates;
 using DevTech.LaundryOperations.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using DevTech.OrderManagement.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
 using DevTech.PickupsDeliveries.Infrastructure.Persistence.EntityFrameworkCore.Configuration.Extensions;
@@ -28,6 +29,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     protected override void OnModelCreating(ModelBuilder builder)
     {
         base.OnModelCreating(builder);
+        builder.ApplyCustomerManagementConfiguration();
         builder.ApplyLaundryOperationsConfiguration();
         builder.ApplyOrderManagementConfiguration();
         builder.ApplyPickupsDeliveriesConfiguration();
